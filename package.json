@@ -1,0 +1,16 @@
+{
+  "name": "ai-is-dark-magic",
+  "version": "1.0.0",
+  "description": "Chrome extension that replaces every \"AI\" on a page with a humorous substitution.",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "bash scripts/build-zip.sh"
+  },
+  "license": "MIT"
+}
