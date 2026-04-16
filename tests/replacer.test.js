@@ -45,7 +45,6 @@ test('adjacent symbols and punctuation do not suppress the match', () => {
     { input: '(AI)', expected: '(dark magic)' },
     { input: '"AI"', expected: '"dark magic"' },
     { input: 'the AI,', expected: 'the dark magic,' },
-    { input: 'an AI.', expected: 'an dark magic.' },
     { input: 'why/AI/what', expected: 'why/dark magic/what' },
     { input: 'AI1', expected: 'dark magic1' },
     { input: '1AI', expected: '1dark magic' },
@@ -187,6 +186,104 @@ test('different substitutions capitalize correctly', () => {
     });
     const expected = sub[0].toUpperCase() + sub.slice(1) + ' is great.';
     assert.equal(out.text, expected, sub);
+  }
+});
+
+test('"an AI" is consumed as a unit and replaced with just the substitution', () => {
+  const cases = [
+    { input: 'Build an AI to help', expected: 'Build dark magic to help' },
+    { input: 'it is an AI thing', expected: 'it is dark magic thing' },
+    { input: 'I ran an AI yesterday', expected: 'I ran dark magic yesterday' },
+    { input: 'an AI.', expected: 'dark magic.' },
+    { input: 'saw an  AI today', expected: 'saw dark magic today' },
+  ];
+  for (const { input, expected } of cases) {
+    const out = replace(input);
+    assert.equal(out.text, expected, input);
+    assert.equal(out.replacedCount, 1, input);
+  }
+});
+
+test('"An AI" case variants all match', () => {
+  for (const variant of ['an AI', 'An AI', 'AN AI', 'an ai', 'An Ai', 'aN aI']) {
+    const input = `please ${variant} now`;
+    const out = replace(input);
+    assert.equal(out.replacedCount, 1, variant);
+    assert.equal(out.text, 'please dark magic now', variant);
+  }
+});
+
+test('"An AI" at sentence start is capitalized', () => {
+  assert.equal(
+    replace('An AI rules.', { isLeadingNode: true }).text,
+    'Dark magic rules.'
+  );
+  assert.equal(
+    replace('Hello. An AI arrived.').text,
+    'Hello. Dark magic arrived.'
+  );
+});
+
+test('"an" only matches when it is a standalone word before AI', () => {
+  const cases = [
+    { input: 'vegan AI rules', expected: 'vegan dark magic rules' },
+    { input: 'pecan AI pie', expected: 'pecan dark magic pie' },
+    { input: 'ran AI models', expected: 'ran dark magic models' },
+  ];
+  for (const { input, expected } of cases) {
+    assert.equal(replace(input).text, expected, input);
+  }
+});
+
+test('"artificial intelligence" matches and is replaced', () => {
+  const cases = [
+    { input: 'the artificial intelligence won', expected: 'the dark magic won' },
+    { input: 'artificial intelligence is here.', expected: 'dark magic is here.' },
+    { input: 'about Artificial Intelligence today', expected: 'about dark magic today' },
+    { input: 'ARTIFICIAL INTELLIGENCE rules', expected: 'dark magic rules' },
+    { input: 'artificial  intelligence with spaces', expected: 'dark magic with spaces' },
+  ];
+  for (const { input, expected } of cases) {
+    const out = replace(input);
+    assert.equal(out.text, expected, input);
+    assert.equal(out.replacedCount, 1, input);
+  }
+});
+
+test('"an artificial intelligence" is consumed as a unit', () => {
+  const cases = [
+    { input: 'Build an artificial intelligence soon', expected: 'Build dark magic soon' },
+    { input: 'it is an Artificial Intelligence thing', expected: 'it is dark magic thing' },
+  ];
+  for (const { input, expected } of cases) {
+    const out = replace(input);
+    assert.equal(out.text, expected, input);
+    assert.equal(out.replacedCount, 1, input);
+  }
+});
+
+test('"Artificial intelligence" at sentence start is capitalized', () => {
+  assert.equal(
+    replace('Artificial intelligence is dark magic.', { isLeadingNode: true }).text,
+    'Dark magic is dark magic.'
+  );
+  assert.equal(
+    replace('Hello. Artificial intelligence wins.').text,
+    'Hello. Dark magic wins.'
+  );
+});
+
+test('"artificial" alone or adjacent letters do not match', () => {
+  const unchanged = [
+    'artificial sweetener',
+    'the intelligence agency',
+    'superartificial intelligence',
+    'artificial intelligences are many',
+  ];
+  for (const input of unchanged) {
+    const out = replace(input);
+    assert.equal(out.replacedCount, 0, input);
+    assert.equal(out.text, input);
   }
 });
 

@@ -5,7 +5,7 @@
       : root.AIDarkMagicConfig;
   const SUBSTITUTIONS = config.SUBSTITUTIONS;
 
-  const AI_REGEX = /(?<!\p{L})ai(?!\p{L})/giu;
+  const AI_REGEX = /(?<!\p{L})(?:an\s+)?(?:ai|artificial\s+intelligence)(?!\p{L})/giu;
 
   const SENTENCE_END = /[.!?]/;
   const CLOSERS = new Set(["'", '"', ')', ']', '\u201D', '\u2019', '\u00BB', '\u203A']);
