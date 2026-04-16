@@ -32,7 +32,6 @@ Requires Node **18+** (for the bundled test runner and Unicode regex features).
 
 ```bash
 npm test          # run unit tests for the matcher/replacer
-npm run icons     # (re)generate placeholder PNG icons in icons/
 npm run build     # produce dist/ai-is-dark-magic.zip for the Web Store
 ```
 
@@ -45,16 +44,13 @@ npm run build     # produce dist/ai-is-dark-magic.zip for the Web Store
 
 ### Publish to the Chrome Web Store
 
-1. `npm run icons && npm run build` — generates `dist/ai-is-dark-magic.zip`.
+1. `npm run build` — generates `dist/ai-is-dark-magic.zip`.
 2. Register a developer account at
    [chrome.google.com/webstore/devconsole](https://chrome.google.com/webstore/devconsole)
    (one-time $5 fee).
 3. Create a new item and upload the zip.
 4. Fill in the store listing (screenshots, category, privacy disclosures).
 5. Submit for review.
-
-The generated icons are plain placeholders — replace them with designed art
-before a real submission. Keep the filenames and sizes the same.
 
 ## Project layout
 
@@ -65,8 +61,8 @@ src/
   replacer.js        # pure matching + replacement (browser + Node)
   content.js         # DOM + shadow-DOM walker, MutationObserver
 tests/               # node --test suites
-scripts/             # icon generator and zip builder
-icons/               # generated PNGs (committed so the repo is self-contained)
+scripts/             # zip builder
+icons/               # PNG icons (16/48/128)
 ```
 
 ## Known limitations
