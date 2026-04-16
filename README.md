@@ -1,14 +1,18 @@
 # AI Is Dark Magic
 
 A Chrome extension that replaces every occurrence of the word **"AI"** on any web
-page with one of six more accurate descriptions:
+page with one of several more accurate descriptions:
 
 - dark magic
 - deep magic
 - wizardry
 - summoning of spirits
-- spell-casting
+- spellcraft
 - necromancy
+- sorcery
+- witchcraft
+- enchantment
+- alchemy
 
 Matching is case-insensitive and tolerant of adjacent punctuation
 (`AI's`, `news—AI`), but rejects adjacent letters (`HAI`, `AID`, `aisle` are

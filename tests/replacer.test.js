@@ -122,14 +122,18 @@ test('handles multiple matches without leading-node flag', () => {
   assert.equal(out.text, 'the dark magic met the dark magic');
 });
 
-test('SUBSTITUTIONS contains the six expected entries', () => {
+test('SUBSTITUTIONS contains the expected entries', () => {
   assert.deepEqual(SUBSTITUTIONS, [
     'dark magic',
     'deep magic',
     'wizardry',
     'summoning of spirits',
-    'spell-casting',
+    'spellcraft',
     'necromancy',
+    'sorcery',
+    'witchcraft',
+    'enchantment',
+    'alchemy',
   ]);
 });
 
@@ -150,7 +154,7 @@ test('pickSubstitution honors the supplied rng', () => {
 
 test('capitalizeFirst uppercases only the first character', () => {
   assert.equal(capitalizeFirst('dark magic'), 'Dark magic');
-  assert.equal(capitalizeFirst('spell-casting'), 'Spell-casting');
+  assert.equal(capitalizeFirst('spellcraft'), 'Spellcraft');
   assert.equal(capitalizeFirst('summoning of spirits'), 'Summoning of spirits');
   assert.equal(capitalizeFirst(''), '');
 });
